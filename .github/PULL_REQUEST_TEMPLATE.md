@@ -1,19 +1,13 @@
-# Pull Request
+## What and why
 
-## Description
-Please include a summary of the changes and the issue addressed.
+<!-- What does this change, and why? Keep it to a few lines. -->
 
-## Related Issue
-- Fixes # (issue number)
-
-## Type of Change
-- [ ] Bug fix
-- [ ] New feature
-- [ ] Documentation
-- [ ] Refactor
+Fixes #
 
 ## Checklist
-- [ ] Code follows Go conventions (`gofmt`)
-- [ ] Tests added / updated
-- [ ] Documentation updated
-- [ ] CI passes
+
+- [ ] `gofmt -l .` prints nothing
+- [ ] `go vet ./...` passes
+- [ ] `go test -race ./...` passes
+- [ ] Docs/README updated (if behaviour changed)
+- [ ] I understand every line of this change and can explain it in review
