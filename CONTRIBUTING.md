@@ -60,6 +60,15 @@ No contribution is too small- even fixing a typo counts!
 
 7. **Push and open a Pull Request** against `main`. Link the issue (`Fixes #123`) and fill in the PR template.
 
+## Using AI Tools
+
+AI-assisted contributions are welcome, but you are the author and you're responsible for what you submit.
+
+- **Start from an issue.** Comment to claim it before opening a PR. Unsolicited PRs for unplanned changes may be closed.
+- **Keep it scoped.** One issue per PR, no unrelated changes.
+- **Understand your code.** Be ready to explain any line during review. PRs where the author can't answer review questions will be closed.
+- **Test locally.** Run the checks above before opening the PR.
+
 ## Coding Standards
 
 - Adhere to Go conventions (gofmt) and idiomatic patterns
@@ -104,4 +113,4 @@ All contributors, maintainers, and community members are expected to uphold the 
 16. Report Violations Responsibly
 17. Keep reports professional, factual, and confidential.
 
-Help foster a positive and collaborative community and let's build Taper together. 💪
+Help foster a positive and collaborative community and let's build Tapr together. 💪
