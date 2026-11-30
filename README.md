@@ -335,6 +335,25 @@ endpoints:
       X-Test-Mode: "true"
 ```
 
+#### Environment Variables
+
+The `url`, `headers` values and `body` of each endpoint can reference
+environment variables (expanded after the YAML is parsed):
+
+```yaml
+endpoints:
+  - name: "Health"
+    url: ${BASE_URL:-http://localhost:8080}/health
+    headers:
+      Authorization: Bearer ${API_TOKEN}
+```
+
+- `${VAR}` - replaced with the value of `VAR`. If `VAR` is not set, tapr
+  fails with a configuration error naming the variable (exit code `2`).
+- `${VAR:-default}` - the value of `VAR`, or `default` if it is not set.
+- Only the `${...}` form is expanded: a bare `$` (e.g. `pa$word`) is left
+  as-is, and `$${` produces a literal `${`.
+
 ---
 
 ## Command Reference
