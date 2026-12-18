@@ -49,6 +49,44 @@ if ! curl -sSfL "$URL" -o "$TMP"; then
   exit 1
 fi
 
+# --- Verify checksum ---
+echo "🔎 Verifying checksum..."
+CHECKSUMS_TMP=$(mktemp)
+if ! curl -sSfL "https://github.com/$REPO/releases/download/$LATEST/checksums.txt" -o "$CHECKSUMS_TMP"; then
+  echo "❌ Could not download checksums.txt for release $LATEST. Aborting."
+  rm -f "$TMP" "$CHECKSUMS_TMP"
+  exit 1
+fi
+
+EXPECTED=$(awk -v file="$BINARY" '$2 == file || $2 == "*" file { print $1; exit }' "$CHECKSUMS_TMP")
+rm -f "$CHECKSUMS_TMP"
+if [[ -z "$EXPECTED" ]]; then
+  echo "❌ No checksum entry for $BINARY in checksums.txt. Aborting."
+  rm -f "$TMP"
+  exit 1
+fi
+
+if command -v sha256sum >/dev/null 2>&1; then
+  ACTUAL=$(sha256sum "$TMP" | awk '{ print $1 }')
+elif command -v shasum >/dev/null 2>&1; then
+  ACTUAL=$(shasum -a 256 "$TMP" | awk '{ print $1 }')
+else
+  echo "❌ Neither sha256sum nor shasum found. Cannot verify checksum. Aborting."
+  rm -f "$TMP"
+  exit 1
+fi
+
+EXPECTED=$(echo "$EXPECTED" | tr '[:upper:]' '[:lower:]')
+ACTUAL=$(echo "$ACTUAL" | tr '[:upper:]' '[:lower:]')
+if [[ "$ACTUAL" != "$EXPECTED" ]]; then
+  echo "❌ Checksum mismatch for $BINARY. Aborting."
+  echo "   Expected: $EXPECTED"
+  echo "   Actual:   $ACTUAL"
+  rm -f "$TMP"
+  exit 1
+fi
+echo "✅ Checksum verified."
+
 # --- Install ---
 chmod +x "$TMP"
 echo "🔐 Installing to $INSTALL_DIR/$BINARY_NAME (may prompt for password)..."
