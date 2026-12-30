@@ -42,6 +42,7 @@ func TestPingRequestBody(t *testing.T) {
 	tests := []struct {
 		name           string
 		method         string
+		wantMethod     string
 		flags          []string
 		body           []byte
 		contentType    string
@@ -57,7 +58,8 @@ func TestPingRequestBody(t *testing.T) {
 		{name: "inline JSON PUT", method: "PUT", flags: []string{"--data", string(jsonBody)}, body: jsonBody, contentType: "application/json", requests: 1},
 		{name: "inline JSON PATCH", method: "PATCH", flags: []string{"-d", string(jsonBody)}, body: jsonBody, contentType: "application/json", requests: 1},
 		{name: "inline JSON DELETE", method: "DELETE", flags: []string{"-d", string(jsonBody)}, body: jsonBody, contentType: "application/json", requests: 1},
-		{name: "default method stays GET", flags: []string{"-d", "plain text"}, body: []byte("plain text"), requests: 1},
+		{name: "data defaults method to POST", flags: []string{"-d", "plain text"}, body: []byte("plain text"), wantMethod: "POST", requests: 1},
+		{name: "explicit GET with data", method: "GET", flags: []string{"-d", "plain text"}, body: []byte("plain text"), requests: 1},
 		{name: "JSON array", method: "POST", flags: []string{"-d", "[1,2]"}, body: []byte("[1,2]"), contentType: "application/json", requests: 1},
 		{name: "invalid JSON stays raw", method: "POST", flags: []string{"-d", "{invalid"}, body: []byte("{invalid"), requests: 1},
 		{name: "explicit content type", method: "POST", flags: []string{"-d", string(jsonBody), "-H", "Content-Type: application/custom"}, body: jsonBody, contentType: "application/custom", requests: 1},
@@ -81,6 +83,9 @@ func TestPingRequestBody(t *testing.T) {
 		t.Run(test.name, func(t *testing.T) {
 			t.Parallel()
 			wantMethod := test.method
+			if test.wantMethod != "" {
+				wantMethod = test.wantMethod
+			}
 			if wantMethod == "" {
 				wantMethod = http.MethodGet
 			}

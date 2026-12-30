@@ -381,16 +381,16 @@ tapr https://api.example.com/missing --expect 404
 
 Use `-d` or `--data` to send a request body with a single check. A value starting
 with `@` reads the body from that file, preserving its contents. Select the HTTP
-method with `-X`; the default is still `GET`.
+method with `-X`. Like curl, `-d` without `-X` sends a `POST`.
 
 Valid JSON gets `Content-Type: application/json` automatically. A Content-Type
 provided through `-H` or `--headers` takes precedence. The complete body is sent
 again on each retry.
 
 ```bash
-tapr https://api.example.com/users -X POST -d '{"name":"John"}'
+tapr https://api.example.com/users -d '{"name":"John"}'            # POST
 tapr https://api.example.com/users/1 -X PUT --data @user.json
-tapr https://api.example.com/messages -X POST -d 'hello' -H 'Content-Type: text/plain'
+tapr https://api.example.com/messages -d 'hello' -H 'Content-Type: text/plain'
 ```
 
 ---

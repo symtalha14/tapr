@@ -333,6 +333,11 @@ func runPing(cmd *cobra.Command, args []string) {
 		os.Exit(ExitError)
 	}
 
+	// Like curl, sending a body without -X implies POST
+	if cmd.Flags().Changed("data") && !cmd.Flags().Changed("method") {
+		method = "POST"
+	}
+
 	// Load headers from file if specified
 	var fileHeaders map[string]string
 	if headersFile != "" {
